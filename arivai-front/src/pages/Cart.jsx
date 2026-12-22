@@ -2,6 +2,9 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
 
+import Card from "../components/common/Card";
+import Button from "../components/common/Button";
+
 function Cart() {
   const { cartItems, setCartItems } = useContext(CartContext);
 
@@ -51,7 +54,7 @@ function Cart() {
         </h1>
 
         {cartItems.length === 0 ? (
-          <div className="rounded-xl bg-white p-10 text-center shadow-sm">
+          <Card className="p-10 text-center">
             <h2 className="mb-3 text-xl font-semibold">
               Your Cart is Empty!
             </h2>
@@ -60,19 +63,16 @@ function Cart() {
               Add some products to your cart.
             </p>
 
-            <Link
-              to="/products"
-              className="rounded-lg bg-purple-600 px-6 py-3 text-white hover:bg-purple-700"
-            >
-              Continue Shopping
+            <Link to="/products">
+              <Button>Continue Shopping</Button>
             </Link>
-          </div>
+          </Card>
         ) : (
           <>
             {cartItems.map((item) => (
-              <div
+              <Card
                 key={item.id}
-                className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-6 shadow-sm"
+                className="mb-5 flex flex-wrap items-center justify-between gap-4"
               >
                 <div>
                   <h2 className="text-xl font-bold text-gray-800">
@@ -88,55 +88,47 @@ function Cart() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
-
-                  <button
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button
                     onClick={() => decreaseQuantity(item.id)}
-                    className="rounded-lg bg-gray-200 px-4 py-2 hover:bg-gray-300"
+                    className="bg-gray-200 text-gray-800 hover:bg-gray-300"
                   >
                     -
-                  </button>
+                  </Button>
 
                   <span className="font-bold">
                     {item.quantity}
                   </span>
 
-                  <button
+                  <Button
                     onClick={() => increaseQuantity(item.id)}
-                    className="rounded-lg bg-gray-200 px-4 py-2 hover:bg-gray-300"
+                    className="bg-gray-200 text-gray-800 hover:bg-gray-300"
                   >
                     +
-                  </button>
+                  </Button>
 
-                  <button
+                  <Button
                     onClick={() => removeItem(item.id)}
-                    className="rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600"
+                    className="bg-red-500 hover:bg-red-600"
                   >
                     Remove
-                  </button>
-
+                  </Button>
                 </div>
-              </div>
+              </Card>
             ))}
 
             {/* Cart Summary */}
-            <div className="mt-8 rounded-xl bg-white p-6 text-right shadow-sm">
-
+            <Card className="mt-8 text-right">
               <h2 className="mb-5 text-2xl font-bold text-gray-900">
                 Total: ₹{total}
               </h2>
 
-              <Link
-                to="/checkout"
-                className="inline-block rounded-lg bg-purple-600 px-8 py-3 font-semibold text-white hover:bg-purple-700"
-              >
-                Proceed to Checkout
+              <Link to="/checkout">
+                <Button>Proceed to Checkout</Button>
               </Link>
-
-            </div>
+            </Card>
           </>
         )}
-
       </div>
     </div>
   );

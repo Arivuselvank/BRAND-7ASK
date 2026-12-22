@@ -2,6 +2,10 @@ import { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
 
+import Input from "../components/common/Input";
+import Card from "../components/common/Card";
+import Button from "../components/common/Button";
+
 function Products() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -19,7 +23,6 @@ function Products() {
     { id: 6, name: "Sunglasses", price: 799, image: "🕶️", category: "Accessories" },
   ];
 
-  // Search + Category Filter
   const filteredProducts = products.filter((product) => {
     const matchesSearch = product.name
       .toLowerCase()
@@ -32,20 +35,12 @@ function Products() {
     return matchesSearch && matchesCategory;
   });
 
-  // Price Sorting
   const sortedProducts = [...filteredProducts].sort((a, b) => {
-    if (sortOrder === "lowToHigh") {
-      return a.price - b.price;
-    }
-
-    if (sortOrder === "highToLow") {
-      return b.price - a.price;
-    }
-
+    if (sortOrder === "lowToHigh") return a.price - b.price;
+    if (sortOrder === "highToLow") return b.price - a.price;
     return 0;
   });
 
-  // Add to Cart
   const handleAddToCart = (product) => {
     addToCart(product);
     setAddedProductId(product.id);
@@ -59,7 +54,6 @@ function Products() {
     <div className="min-h-screen bg-gray-50 px-6 py-12">
       <div className="mx-auto max-w-7xl">
 
-        {/* Page Heading */}
         <div className="mb-8 text-center">
           <h1 className="text-4xl font-black text-gray-900">
             Our <span className="text-purple-600">Products</span>
@@ -70,35 +64,39 @@ function Products() {
           </p>
         </div>
 
-        {/* Search Box */}
+        {/* Search */}
         <div className="mx-auto mb-8 max-w-xl">
-          <input
+          <Input
             type="text"
             placeholder="Search products..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border border-gray-300 bg-white px-5 py-4 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+            className="py-4"
           />
         </div>
 
         {/* Category Filter */}
-        <div className="mb-8 flex flex-wrap justify-center gap-3">
-          {["All", "Fashion", "Electronics", "Accessories"].map(
-            (category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-6 py-3 font-semibold transition ${
-                  selectedCategory === category
-                    ? "bg-purple-600 text-white"
-                    : "bg-white text-gray-700 hover:bg-purple-100"
-                }`}
-              >
-                {category}
-              </button>
-            )
-          )}
-        </div>
+<div className="mb-8 flex flex-wrap justify-center gap-3">
+  {["All", "Fashion", "Electronics", "Accessories"].map(
+    (category) => {
+      const isActive = selectedCategory === category;
+
+      return (
+        <button
+          key={category}
+          onClick={() => setSelectedCategory(category)}
+          className={`rounded-full px-6 py-3 font-semibold transition-all duration-200 ${
+            isActive
+              ? "bg-purple-600 text-white shadow-lg ring-2 ring-purple-300 scale-105"
+              : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+          }`}
+        >
+          {category}
+        </button>
+      );
+    }
+  )}
+</div>
 
         {/* Price Sorting */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -120,11 +118,10 @@ function Products() {
         {/* Products Grid */}
         {sortedProducts.length > 0 ? (
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-
             {sortedProducts.map((product) => (
-              <div
+              <Card
                 key={product.id}
-                className="overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+                className="overflow-hidden p-0 transition duration-300 hover:-translate-y-2 hover:shadow-xl"
               >
                 <div className="flex h-56 items-center justify-center bg-purple-50 text-7xl">
                   {product.image}
@@ -143,7 +140,6 @@ function Products() {
                     ₹{product.price}
                   </p>
 
-                  {/* View Details */}
                   <Link
                     to={`/products/${product.id}`}
                     className="mt-5 block w-full rounded-xl bg-purple-600 py-3 text-center font-bold text-white transition hover:bg-purple-700"
@@ -151,24 +147,21 @@ function Products() {
                     View Details
                   </Link>
 
-                  {/* Add to Cart */}
-                  <button
+                  <Button
                     onClick={() => handleAddToCart(product)}
-                    className={`mt-3 w-full rounded-xl py-3 font-bold text-white transition ${
+                    className={`mt-3 w-full ${
                       addedProductId === product.id
-                        ? "bg-gray-700"
+                        ? "bg-gray-700 hover:bg-gray-700"
                         : "bg-green-600 hover:bg-green-700"
                     }`}
                   >
                     {addedProductId === product.id
                       ? "✓ Added to Cart"
                       : "Add to Cart"}
-                  </button>
-
+                  </Button>
                 </div>
-              </div>
+              </Card>
             ))}
-
           </div>
         ) : (
           <div className="py-16 text-center">
@@ -181,7 +174,6 @@ function Products() {
             </p>
           </div>
         )}
-
       </div>
     </div>
   );

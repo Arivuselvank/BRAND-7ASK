@@ -1,4 +1,6 @@
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import Card from "../components/common/Card";
+import Button from "../components/common/Button";
 
 function ProductDetails() {
   const { id } = useParams();
@@ -9,36 +11,42 @@ function ProductDetails() {
       name: "Running Shoes",
       price: 1499,
       description: "Comfortable running shoes for everyday use.",
+      image: "👟",
     },
     {
       id: 2,
       name: "Smart Watch",
       price: 2499,
       description: "Smart watch with modern features.",
+      image: "⌚",
     },
     {
       id: 3,
       name: "Headphones",
       price: 999,
       description: "Enjoy high-quality sound.",
+      image: "🎧",
     },
     {
       id: 4,
       name: "T-Shirt",
       price: 599,
       description: "Comfortable casual wear.",
+      image: "👕",
     },
     {
       id: 5,
       name: "Backpack",
       price: 1299,
       description: "Spacious backpack for everyday use.",
+      image: "🎒",
     },
     {
       id: 6,
       name: "Sunglasses",
       price: 799,
       description: "Stylish sunglasses for everyday use.",
+      image: "🕶️",
     },
   ];
 
@@ -47,33 +55,51 @@ function ProductDetails() {
   );
 
   if (!product) {
-    return <h2>Product Not Found</h2>;
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
+        <h2 className="text-3xl font-bold text-gray-800">
+          Product Not Found!
+        </h2>
+
+        <Link to="/products" className="mt-5">
+          <Button>Back to Products</Button>
+        </Link>
+      </div>
+    );
   }
 
   return (
     <div className="min-h-screen bg-gray-50 px-6 py-12">
-      <div className="mx-auto max-w-3xl rounded-2xl bg-white p-8 shadow-lg">
+      <div className="mx-auto max-w-3xl">
+        <Card className="p-8">
+          <div className="mb-8 flex h-64 items-center justify-center rounded-xl bg-purple-50 text-8xl">
+            {product.image}
+          </div>
 
-        <h1 className="mb-6 text-3xl font-black text-gray-900">
-          Product Details
-        </h1>
+          <h1 className="mb-6 text-3xl font-black text-gray-900">
+            Product Details
+          </h1>
 
-        <h2 className="text-2xl font-bold text-purple-600">
-          {product.name}
-        </h2>
+          <h2 className="text-2xl font-bold text-purple-600">
+            {product.name}
+          </h2>
 
-        <p className="mt-3 text-gray-600">
-          Product ID: {product.id}
-        </p>
+          <p className="mt-3 text-gray-600">
+            Product ID: {product.id}
+          </p>
 
-        <p className="mt-3 text-2xl font-bold">
-          ₹{product.price}
-        </p>
+          <p className="mt-4 text-3xl font-bold text-gray-900">
+            ₹{product.price}
+          </p>
 
-        <p className="mt-4 text-gray-600">
-          {product.description}
-        </p>
+          <p className="mt-4 text-gray-600">
+            {product.description}
+          </p>
 
+          <Link to="/products" className="mt-8 inline-block">
+            <Button>Back to Products</Button>
+          </Link>
+        </Card>
       </div>
     </div>
   );
