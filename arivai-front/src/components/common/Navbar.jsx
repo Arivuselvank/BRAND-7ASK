@@ -18,11 +18,11 @@ function Navbar() {
         {/* BRAND LOGO */}
 
         <Link to="/" onClick={() => setMenuOpen(false)}>
-          <h1 className="text-2xl font-black text-gray-900">
+          <h1 className="text-2xl font-black text-red-900">
             BRAND <span className="text-purple-600">7ASK</span>
           </h1>
-          <span className="text-xs font-bold tracking-[0.25em] text-purple-500">
-            SHOP ARIVAI
+          <span className="text-xs font-bold tracking-[0.25em] text-red-500">
+            HERAT CART
           </span>
         </Link>
 

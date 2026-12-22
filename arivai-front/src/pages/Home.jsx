@@ -16,7 +16,7 @@ function Home() {
           <h1 className="mt-6 text-5xl font-black leading-tight tracking-tight text-gray-900 md:text-6xl">
             Shop Smart.
             <br />
-            <span className="text-purple-600">
+            <span className="text-red-800">
               Live Better.
             </span>
           </h1>
@@ -89,12 +89,12 @@ function Home() {
               🛍️
             </div>
 
-            <h2 className="mt-6 text-3xl font-black text-gray-900 md:text-4xl">
+            <h2 className="mt-6 text-3xl font-black text-red-900 md:text-4xl">
               BRAND 7ASK
             </h2>
 
             <p className="mt-2 font-semibold tracking-widest text-purple-700">
-              SHOP ARIVAI
+              HEART CART
             </p>
 
             <p className="mt-3 text-sm text-gray-600">
@@ -375,11 +375,11 @@ function Home() {
 
     <div>
       <h2 className="text-3xl font-black text-white">
-        BRAND <span className="text-purple-400">7ASK</span>
+        BRAND <span className="text-red-800">7ASK</span>
       </h2>
 
       <p className="mt-2 font-bold tracking-widest text-purple-300">
-        SHOP ARIVAI
+        HEART CART
       </p>
 
       <p className="mt-5 max-w-xs leading-relaxed text-gray-400">
@@ -441,7 +441,7 @@ function Home() {
   {/* COPYRIGHT */}
 
   <div className="border-t border-gray-800 py-6 text-center text-sm text-gray-500">
-    © 2026 BRAND 7ASK | SHOP ARIVAI. All rights reserved.
+    © 2026 BRAND 7ASK | HEART CART. All rights reserved.
   </div>
 
 </footer>
