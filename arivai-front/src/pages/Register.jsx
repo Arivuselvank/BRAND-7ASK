@@ -1,14 +1,21 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Input from "../components/common/Input";
 import Button from "../components/common/Button";
+import { registerUser } from "../api/authApi";
 
 function Register() {
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData({
@@ -17,15 +24,33 @@ function Register() {
     });
   };
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
+    setError("");
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match!");
+      setError("Passwords do not match!");
       return;
     }
 
-    alert("Registration API integration pending!");
+    setLoading(true);
+
+    try {
+      const { confirmPassword, ...userData } = formData;
+
+      const response = await registerUser(userData);
+
+      alert(response.message || "Registration successful!");
+
+      navigate("/login");
+    } catch (error) {
+      setError(
+        error.response?.data?.message ||
+          "Registration failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -39,11 +64,18 @@ function Register() {
           Join ARIVAI SHOP today!
         </p>
 
+        {error && (
+          <p className="text-red-600 text-sm text-center mb-4">
+            {error}
+          </p>
+        )}
+
         <form onSubmit={handleRegister} className="space-y-5">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Full Name
             </label>
+
             <Input
               name="name"
               value={formData.name}
@@ -57,6 +89,7 @@ function Register() {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Email Address
             </label>
+
             <Input
               type="email"
               name="email"
@@ -71,6 +104,7 @@ function Register() {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Password
             </label>
+
             <Input
               type="password"
               name="password"
@@ -85,6 +119,7 @@ function Register() {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Confirm Password
             </label>
+
             <Input
               type="password"
               name="confirmPassword"
@@ -95,8 +130,12 @@ function Register() {
             />
           </div>
 
-          <Button type="submit" className="w-full">
-            Create Account
+          <Button
+            type="submit"
+            disabled={loading}
+            className="w-full"
+          >
+            {loading ? "Creating Account..." : "Create Account"}
           </Button>
         </form>
 
