@@ -1,64 +1,54 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Card from "../components/common/Card";
 import Button from "../components/common/Button";
+import { getSingleProduct } from "../api/productApi";
 
 function ProductDetails() {
   const { id } = useParams();
 
-  const products = [
-    {
-      id: 1,
-      name: "Running Shoes",
-      price: 1499,
-      description: "Comfortable running shoes for everyday use.",
-      image: "👟",
-    },
-    {
-      id: 2,
-      name: "Smart Watch",
-      price: 2499,
-      description: "Smart watch with modern features.",
-      image: "⌚",
-    },
-    {
-      id: 3,
-      name: "Headphones",
-      price: 999,
-      description: "Enjoy high-quality sound.",
-      image: "🎧",
-    },
-    {
-      id: 4,
-      name: "T-Shirt",
-      price: 599,
-      description: "Comfortable casual wear.",
-      image: "👕",
-    },
-    {
-      id: 5,
-      name: "Backpack",
-      price: 1299,
-      description: "Spacious backpack for everyday use.",
-      image: "🎒",
-    },
-    {
-      id: 6,
-      name: "Sunglasses",
-      price: 799,
-      description: "Stylish sunglasses for everyday use.",
-      image: "🕶️",
-    },
-  ];
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const product = products.find(
-    (item) => item.id === Number(id)
-  );
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        setLoading(true);
+        setError("");
 
-  if (!product) {
+        const response = await getSingleProduct(id);
+        setProduct(response.product);
+      } catch (error) {
+        console.error("Product Details Error:", error);
+
+        setError(
+          error.response?.data?.message ||
+            "Failed to load product details."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProduct();
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <p className="text-lg font-semibold text-purple-600">
+          Loading product details...
+        </p>
+      </div>
+    );
+  }
+
+  if (error || !product) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
         <h2 className="text-3xl font-bold text-gray-800">
-          Product Not Found!
+          {error || "Product Not Found!"}
         </h2>
 
         <Link to="/products" className="mt-5">
@@ -72,8 +62,12 @@ function ProductDetails() {
     <div className="min-h-screen bg-gray-50 px-6 py-12">
       <div className="mx-auto max-w-3xl">
         <Card className="p-8">
-          <div className="mb-8 flex h-64 items-center justify-center rounded-xl bg-purple-50 text-8xl">
-            {product.image}
+          <div className="mb-8 flex h-64 items-center justify-center rounded-xl bg-purple-50">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="h-full w-full rounded-xl object-contain"
+            />
           </div>
 
           <h1 className="mb-6 text-3xl font-black text-gray-900">
@@ -85,7 +79,7 @@ function ProductDetails() {
           </h2>
 
           <p className="mt-3 text-gray-600">
-            Product ID: {product.id}
+            Category: {product.category}
           </p>
 
           <p className="mt-4 text-3xl font-bold text-gray-900">
@@ -94,6 +88,10 @@ function ProductDetails() {
 
           <p className="mt-4 text-gray-600">
             {product.description}
+          </p>
+
+          <p className="mt-4 text-gray-600">
+            Available Stock: {product.stock}
           </p>
 
           <Link to="/products" className="mt-8 inline-block">
