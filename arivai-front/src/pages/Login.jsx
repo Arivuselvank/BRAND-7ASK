@@ -30,11 +30,13 @@ function Login() {
     try {
       const response = await loginUser(formData);
 
-      alert(response.message || "Login successful!");
+      console.log("Login Response:", response);
 
-      // Token is already saved inside authApi.js
+      alert("Login successful!");
       navigate("/");
     } catch (error) {
+      console.error("Login Error:", error);
+
       setError(
         error.response?.data?.message ||
           "Login failed. Please try again."
@@ -52,7 +54,7 @@ function Login() {
         </h1>
 
         <p className="text-center text-gray-500 mb-8">
-          Login to ARIVAI SHOP
+          Login to HEART CART
         </p>
 
         {error && (
@@ -92,11 +94,7 @@ function Login() {
             />
           </div>
 
-          <Button
-            type="submit"
-            disabled={loading}
-            className="w-full"
-          >
+          <Button type="submit" disabled={loading} className="w-full">
             {loading ? "Logging in..." : "Login"}
           </Button>
         </form>
