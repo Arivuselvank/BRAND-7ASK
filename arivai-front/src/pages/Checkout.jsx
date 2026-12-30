@@ -4,6 +4,7 @@ import { CartContext } from "../context/CartContext";
 import Input from "../components/common/Input";
 import Card from "../components/common/Card";
 import Button from "../components/common/Button";
+import { createOrder } from "../api/orderApi";
 
 function Checkout() {
   const { cartItems } = useContext(CartContext);
@@ -63,7 +64,7 @@ function Checkout() {
   };
 
   // Place Order
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = async () => {
     if (cartItems.length === 0) {
       setOrderMessage("Your cart is empty!");
       return;
@@ -79,9 +80,34 @@ function Checkout() {
       return;
     }
 
-    setOrderMessage(
-      "Checkout validation successful! Backend integration pending."
-    );
+    if (paymentMethod === "Bank") {
+      setOrderMessage("Bank Transfer is coming soon.");
+      return;
+    }
+
+    try {
+      setOrderMessage("Placing your order...");
+
+      const orderData = {
+        fullName: address.fullName,
+        mobile: address.mobile,
+        street: address.street,
+        city: address.city,
+        state: address.state,
+        pincode: address.pincode,
+        paymentMethod,
+      };
+
+      const response = await createOrder(orderData);
+
+      setOrderMessage(response.message);
+      setAddressSaved(false);
+
+    } catch (error) {
+      setOrderMessage(
+        error.response?.data?.message || "Failed to place order."
+      );
+    }
   };
 
   // Common Payment Option Styling
