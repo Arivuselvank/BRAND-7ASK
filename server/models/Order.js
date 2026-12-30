@@ -30,6 +30,39 @@ const orderSchema = new mongoose.Schema(
             required: true
         },
 
+        shippingAddress: {
+            fullName: {
+                type: String,
+                required: true
+            },
+            phone: {
+                type: String,
+                required: true
+            },
+            address: {
+                type: String,
+                required: true
+            },
+            city: {
+                type: String,
+                required: true
+            },
+            state: {
+                type: String,
+                required: true
+            },
+            pincode: {
+                type: String,
+                required: true
+            }
+        },
+
+        paymentMethod: {
+            type: String,
+            enum: ["COD", "UPI"],
+            required: true
+        },
+
         status: {
             type: String,
             default: "Pending"

@@ -1,10 +1,41 @@
 const Order = require("../models/Order");
 const Cart = require("../models/Cart");
-const { getMyOrders } = require("./paymentController");
 
 // Create Order
 const createOrder = async (req, res) => {
     try {
+        const {
+            fullName,
+            mobile,
+            street,
+            city,
+            state,
+            pincode,
+            paymentMethod
+        } = req.body;
+
+        // Validate Required Fields
+        if (
+            !fullName ||
+            !mobile ||
+            !street ||
+            !city ||
+            !state ||
+            !pincode ||
+            !paymentMethod
+        ) {
+            return res.status(400).json({
+                message: "All checkout details are required"
+            });
+        }
+
+        // Validate Payment Method
+        if (!["COD", "UPI"].includes(paymentMethod)) {
+            return res.status(400).json({
+                message: "Invalid payment method"
+            });
+        }
+
         // Get User Cart
         const cart = await Cart.findOne({
             user: req.user.id
@@ -24,14 +55,30 @@ const createOrder = async (req, res) => {
             totalAmount += item.product.price * item.quantity;
         });
 
+        // Add Delivery Charge
+        totalAmount += 50;
+
         // Create New Order
         const order = new Order({
             user: req.user.id,
+
             products: cart.products.map((item) => ({
                 product: item.product._id,
                 quantity: item.quantity
             })),
-            totalAmount: totalAmount
+
+            totalAmount: totalAmount,
+
+            shippingAddress: {
+                fullName,
+                phone: mobile,
+                address: street,
+                city,
+                state,
+                pincode
+            },
+
+            paymentMethod: paymentMethod
         });
 
         // Save Order
@@ -54,6 +101,29 @@ const createOrder = async (req, res) => {
         });
     }
 };
+
+
+// Get My Orders
+const getMyOrders = async (req, res) => {
+    try {
+        const orders = await Order.find({
+            user: req.user.id
+        }).populate("products.product");
+
+        res.status(200).json({
+            message: "My orders fetched successfully",
+            orders: orders
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to fetch orders",
+            error: error.message
+        });
+    }
+};
+
+
 // Get All Orders (Admin Only)
 const getAllOrders = async (req, res) => {
     try {
@@ -73,6 +143,8 @@ const getAllOrders = async (req, res) => {
         });
     }
 };
+
+
 // Update Order Status (Admin Only)
 const updateOrderStatus = async (req, res) => {
     try {
@@ -127,6 +199,7 @@ const updateOrderStatus = async (req, res) => {
         });
     }
 };
+
 
 // Export Controller
 module.exports = {
