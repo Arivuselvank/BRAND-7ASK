@@ -8,7 +8,7 @@ const { createOrder,getMyOrders,getAllOrders, updateOrderStatus } = require("../
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
 const { updateCartQuantity } = require("../controllers/cartController");
-
+router.post("/", authMiddleware, createOrder);
 router.get("/my-orders", authMiddleware, getMyOrders);
 
 // Create Order Route
